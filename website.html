@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Fees & Payment Methods - Online Science Lessons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .poster {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.7rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .syllabus-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .syllabus-card {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .syllabus-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .syllabus-card.cambridge {
+            border-left-color: #e74c3c;
+        }
+        
+        .syllabus-card.zimsec {
+            border-left-color: #2ecc71;
+        }
+        
+        .syllabus-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 12px;
+        }
+        
+        .subjects {
+            color: #7f8c8d;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .payment-section {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s;
+        }
+        
+        .payment-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .payment-list {
+            list-style-type: none;
+        }
+        
+        .payment-list li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #bdc3c7, transparent);
+            margin: 40px 0;
+        }
+        
+        .next-steps {
+            background: #e8f4fc;
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #2c3e50;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff8e1;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .syllabus-container, .payment-methods {
+                flex-direction: column;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.7rem;
+            }
+            
+            .header p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="header">
+            <h1><i class="fas fa-bullhorn"></i> Course Fees & Payment Methods</h1>
+            <p>Online Science Lessons - Quality Education Accessible to All</p>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <p>Hello everyone,</p>
+                <p style="margin-top: 10px;">Here is a clear breakdown of the course fees for our online science lessons. We're committed to providing quality education at affordable prices.</p>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-book-open"></i> Course Fees by Syllabus</h2>
+                <div class="syllabus-container">
+                    <div class="syllabus-card cambridge">
+                        <h3><i class="fas fa-graduation-cap"></i> Cambridge Syllabus</h3>
+                        <div class="price">US$20 per subject/month</div>
+                        <div class="subjects">
+                            <strong>Subjects Offered:</strong> Chemistry, Biology, Physics
+                        </div>
+                    </div>
+                    
+                    <div class="syllabus-card zimsec">
+                        <h3><i class="fas fa-book"></i> Zimsec Syllabus</h3>
+                        <div class="price">O-Level: US$10 per subject/month</div>
+                        <div class="subjects">
+                            <strong>Subjects Offered:</strong> Physics, Biology, Chemistry
+                        </div>
+                        <div class="price" style="margin-top: 15px;">A-Level: US$15 per subject/month</div>
+                        <div class="subjects">
+                            <strong>Subject Offered:</strong> Biology
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-credit-card"></i> Payment Methods</h2>
+                <div class="payment-methods">
+                    <div class="payment-section">
+                        <h3><i class="fas fa-user-check"></i> For Students in Zimbabwe</h3>
+                        <ul class="payment-list">
+                            <li><i class="fas fa-mobile-alt"></i> Ecocash</li>
+                            <li><i class="fas fa-wallet"></i> Inbucks</li>
+                            <li><i class="fas fa-money-check-alt"></i> Mukuru</li>
+                            <li><i class="fab fa-paypal"></i> PayPal</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="payment-section">
+                        <h3><i class="fas fa-globe-americas"></i> For Students Outside Zimbabwe</h3>
+                        <ul class="payment-list">
+                            <li><i class="fas fa-money-check-alt"></i> Mukuru</li>
+                            <li><i class="fab fa-paypal"></i> PayPal</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-bell"></i> Next Steps</h2>
+                <div class="next-steps">
+                    <p>To register and get added to the exclusive learning group, please contact the admin at:</p>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-phone-alt"></i>
+                        <span><strong>078 488 3106</strong></span>
+                    </div>
+                    
+                    <p>After making your payment, please send a confirmation message to this number with the following details:</p>
+                    <ul style="margin: 20px 0 20px 25px; line-height: 1.8;">
+                        <li>Your <span class="highlight">full name</span></li>
+                        <li>The <span class="highlight">subjects</span> you are paying for</li>
+                        <li>The <span class="highlight">syllabus</span> (Cambridge/Zimsec O/A Level)</li>
+                    </ul>
+                    
+                    <p>You will then be promptly added to the correct learning group.</p>
+                    
+                    <div class="note">
+                        <strong>Note:</strong> Registration is confirmed only after payment verification. Classes start on the 1st of each month.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Thank you for choosing our online science lessons! We look forward to helping you succeed.</p>
+        </div>
+    </div>
+</body>
+</html>
